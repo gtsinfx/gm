@@ -1,0 +1,6 @@
+{
+  "name": "GeoASN",
+  "description": "Geospatial network reconnaissance, ASN/BGP/RPKI analysis, IP geolocation mapping, and AI voice & audio GIS assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

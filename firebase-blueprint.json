@@ -1,0 +1,59 @@
+{
+  "entities": {
+    "ScanRecord": {
+      "title": "ScanRecord",
+      "description": "Saved network diagnostic and geospatial reconnaissance snapshot for an IP, domain, or ASN.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "target": { "type": "string", "description": "Queried IP, domain, or ASN." },
+        "targetType": { "type": "string", "enum": ["IP", "DOMAIN", "ASN"] },
+        "resolvedIp": { "type": "string" },
+        "asn": { "type": "string" },
+        "prefix": { "type": "string" },
+        "organization": { "type": "string" },
+        "rpkiStatus": { "type": "string", "enum": ["VALID", "INVALID", "UNKNOWN"] },
+        "countryCode": { "type": "string" },
+        "city": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "announcedV4": { "type": "integer" },
+        "announcedV6": { "type": "integer" },
+        "peersCount": { "type": "integer" },
+        "riskLevel": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "UNKNOWN"] },
+        "pinned": { "type": "boolean" },
+        "notes": { "type": "string" },
+        "aiSummary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "userId",
+        "target",
+        "targetType",
+        "resolvedIp",
+        "asn",
+        "prefix",
+        "organization",
+        "rpkiStatus",
+        "countryCode",
+        "city",
+        "latitude",
+        "longitude",
+        "announcedV4",
+        "announcedV6",
+        "peersCount",
+        "riskLevel",
+        "pinned",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/scans/{scanId}": {
+      "schema": { "$ref": "#/entities/ScanRecord" },
+      "description": "User-owned diagnostic scan snapshots and bookmarked targets."
+    }
+  }
+}

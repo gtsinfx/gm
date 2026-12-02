@@ -1,0 +1,105 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+             request.auth.token.email == 'gtsinfx@gmail.com' &&
+             request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidScanRecord(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.target is string && data.target.size() >= 1 && data.target.size() <= 253 &&
+             data.targetType in ['IP', 'DOMAIN', 'ASN'] &&
+             data.resolvedIp is string && data.resolvedIp.size() <= 64 &&
+             data.asn is string && data.asn.size() <= 32 &&
+             data.prefix is string && data.prefix.size() <= 64 &&
+             data.organization is string && data.organization.size() <= 180 &&
+             data.rpkiStatus in ['VALID', 'INVALID', 'UNKNOWN'] &&
+             data.countryCode is string && data.countryCode.size() <= 8 &&
+             data.city is string && data.city.size() <= 120 &&
+             data.latitude is number && data.latitude >= -90 && data.latitude <= 90 &&
+             data.longitude is number && data.longitude >= -180 && data.longitude <= 180 &&
+             data.announcedV4 is int && data.announcedV4 >= 0 && data.announcedV4 <= 1000000 &&
+             data.announcedV6 is int && data.announcedV6 >= 0 && data.announcedV6 <= 1000000 &&
+             data.peersCount is int && data.peersCount >= 0 && data.peersCount <= 100000 &&
+             data.riskLevel in ['LOW', 'MEDIUM', 'HIGH', 'UNKNOWN'] &&
+             data.pinned is bool &&
+             (!('notes' in data) || (data.notes is string && data.notes.size() <= 1000)) &&
+             (!('aiSummary' in data) || (data.aiSummary is string && data.aiSummary.size() <= 3000));
+    }
+
+    match /users/{userId}/scans/{scanId} {
+      allow list: if isOwner(userId) || isAdmin();
+      allow get: if (isOwner(userId) || isAdmin()) && isValidId(scanId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(scanId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll([
+                         'userId', 'target', 'targetType', 'resolvedIp', 'asn', 'prefix',
+                         'organization', 'rpkiStatus', 'countryCode', 'city', 'latitude',
+                         'longitude', 'announcedV4', 'announcedV6', 'peersCount',
+                         'riskLevel', 'pinned', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'target', 'targetType', 'resolvedIp', 'asn', 'prefix',
+                         'organization', 'rpkiStatus', 'countryCode', 'city', 'latitude',
+                         'longitude', 'announcedV4', 'announcedV6', 'peersCount',
+                         'riskLevel', 'pinned', 'notes', 'aiSummary', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().createdAt is timestamp &&
+                       incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       isValidScanRecord(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(scanId) &&
+                       isValidScanRecord(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       (
+                         incoming().diff(existing()).affectedKeys().hasOnly(['pinned', 'updatedAt']) ||
+                         incoming().diff(existing()).affectedKeys().hasOnly(['notes', 'updatedAt']) ||
+                         incoming().diff(existing()).affectedKeys().hasOnly(['aiSummary', 'updatedAt']) ||
+                         incoming().diff(existing()).affectedKeys().hasOnly(['pinned', 'notes', 'aiSummary', 'updatedAt'])
+                       );
+
+      allow delete: if isOwner(userId) && isValidId(scanId);
+    }
+
+    // Verified admin (gtsinfx@gmail.com) collectionGroup("scans") read-only aggregation across all officers
+    match /{path=**}/scans/{scanId} {
+      allow list: if isAdmin();
+      allow get: if isAdmin() && isValidId(scanId);
+    }
+  }
+}

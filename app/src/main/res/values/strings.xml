@@ -1,0 +1,69 @@
+<resources>
+    <string name="app_name">GeoASN</string>
+    <string name="app_subtitle">ผู้ช่วยวิเคราะห์ลิงก์ • IP/ASN • ไฟล์ และแผนที่พิกัด</string>
+
+    <!-- Auth -->
+    <string name="auth_title">GeoASN</string>
+    <string name="auth_headline">ผู้ช่วยเจ้าหน้าที่แบบแชทเดียวสไตล์ Gemini</string>
+    <string name="auth_description">วางลิงก์ แนบไฟล์ พิมพ์คำถาม หรือพูดผ่านไมค์เพื่อวิเคราะห์ความปลอดภัย IP/ASN และขอคำแนะนำจาก AI</string>
+    <string name="auth_sign_in_google">เข้าสู่ระบบด้วย Google</string>
+    <string name="auth_sign_out">ออกจากระบบ</string>
+
+    <!-- Chat Home -->
+    <string name="chat_greeting_title">สวัสดี เจ้าหน้าที่</string>
+    <string name="chat_greeting_subtitle">วันนี้ให้ช่วยตรวจอะไรดี?</string>
+    <string name="chat_input_hint">วางลิงก์ แนบไฟล์ หรือพิมพ์คำถาม...</string>
+    <string name="chat_new_session">แชทใหม่</string>
+    <string name="chat_open_menu">เปิดเมนู</string>
+    <string name="chat_open_settings">ตั้งค่าโมเดลและ API Key</string>
+    <string name="chat_attach_label">แนบไฟล์หรือรูปภาพ</string>
+    <string name="chat_mic_label">พูดด้วยไมโครโฟน</string>
+    <string name="chat_mic_stop_label">หยุดอัดเสียง</string>
+    <string name="chat_send_label">ส่งคำถาม</string>
+    <string name="chat_function_dropdown_label">เลือกฟังก์ชัน</string>
+    <string name="chat_open_map">ดูแผนที่เส้นทาง</string>
+    <string name="chat_open_live_voice">สนทนาเสียงสด</string>
+
+    <!-- Settings -->
+    <string name="settings_title">ตั้งค่าโมเดล AI และ API Key</string>
+    <string name="settings_subtitle">เลือกใช้ Gemini ในตัว (ฟรี ไม่ต้องใส่คีย์) หรือระบุ API Key ผู้ให้บริการอื่น</string>
+    <string name="settings_save">บันทึกการตั้งค่า</string>
+    <string name="settings_clear_key">ล้างคีย์</string>
+
+    <!-- Dashboard & Officer Cards -->
+    <string name="input_hint">วางลิงก์, IP, โดเมน หรือ ASN (เช่น 1.1.1.1, cloudflare.com)</string>
+    <string name="action_scan">วิเคราะห์</string>
+    <string name="action_save_scan">บันทึกขึ้นคลาวด์</string>
+    <string name="action_saved">บันทึกแล้ว</string>
+    <string name="action_dictate">สั่งด้วยเสียง</string>
+    <string name="section_identity">ข้อมูลเครือข่ายและองค์กร (ASN &amp; Prefix)</string>
+    <string name="section_rpki">สถานะความถูกต้อง RPKI (ROA Validation)</string>
+    <string name="section_bgp">สถิติ BGP และโครงข่ายเพื่อนบ้าน</string>
+    <string name="section_as_path">เส้นทาง AS-Path &amp; Topology</string>
+    <string name="section_reputation">ชื่อเสียง IP และช่องโหว่ (Fingerprinting)</string>
+    <string name="section_dns">ระเบียน DNS และข้อมูลเพิ่มเติม</string>
+    <string name="officer_help_button">คู่มือ</string>
+    <string name="officer_verdict_title">สรุปผลสำหรับเจ้าหน้าที่</string>
+    <string name="officer_copy_report">คัดลอกรายงาน</string>
+    <string name="officer_copied_report">คัดลอกรายงานแล้ว</string>
+    <string name="officer_ai_advice">ให้ AI แนะนำวิธีรับมือ</string>
+    <string name="officer_deep_tech_title">ข้อมูลเชิงลึกสำหรับผู้ดูแลระบบ (แตะเพื่อดูเพิ่มเติม)</string>
+
+    <!-- Map & GIS -->
+    <string name="map_title">แผนที่พิกัด IP และเส้นทางเครือข่าย</string>
+    <string name="map_gis_analyze">วิเคราะห์พื้นที่ GIS ด้วย Gemini</string>
+    <string name="map_my_location">ตำแหน่งเป้าหมาย</string>
+    <string name="map_style_dark">แผนที่โหมดมืด (Dark)</string>
+    <string name="map_style_osm">แผนที่ถนน (OSM)</string>
+
+    <!-- Voice & Transcribe -->
+    <string name="voice_live_title">สนทนาเสียงสด (Gemini Live)</string>
+    <string name="voice_transcribe_title">ถอดเสียงเป็นข้อความ (Transcribe)</string>
+    <string name="voice_start_live">เริ่มสนทนาเสียง</string>
+    <string name="voice_stop_live">วางสาย</string>
+    <string name="voice_mic_permission_needed">กรุณาอนุญาตสิทธิ์ไมโครโฟนเพื่อใช้งานเสียงและถอดความ</string>
+
+    <!-- History -->
+    <string name="history_title">ประวัติการวิเคราะห์บนคลาวด์</string>
+    <string name="history_empty">ยังไม่มีประวัติ — เมื่อตรวจลิงก์หรือ IP สามารถกดบันทึกขึ้นคลาวด์ได้</string>
+</resources>
